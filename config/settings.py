@@ -25,8 +25,8 @@ env = environ.Env(
     DATABASE_URL=(str, ""),
     SECRET_KEY=(str, ""),
     # JWT_SECRET=(str, ""),
-    CELERY_BROKER_URL=(str, "redis://localhost:6379/0"),
-    CELERY_RESULT_BACKEND=(str, "redis://localhost:6379/1"),
+    CELERY_BROKER_URL=(str, ""),
+    CELERY_RESULT_BACKEND=(str, ""),
     CELERY_TASK_ALWAYS_EAGER=(bool, False),
 )
 environ.Env.read_env(ROOT_DIR / ".env")
@@ -101,7 +101,7 @@ WSGI_APPLICATION = "config.wsgi.application"
 DATABASES = {
     "default": env.db(
         "DATABASE_URL",
-        default=env("DATABASE_URI", default="") or f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
+        default=env("DATABASE_URI", default=""),
     ),
 }
 
@@ -146,7 +146,7 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 CORS_ALLOWED_ORIGINS = env.list(
     "CORS_ALLOWED_ORIGINS",
-    default=["http://localhost:5173", "http://127.0.0.1:5173"],
+    default=["https://playto-pay-frontend-sage.vercel.app/", "https://playto-pay-frontend-sage.vercel.app/"],
 )
 CORS_ALLOW_HEADERS = list(default_headers) + [
     "idempotency-key",
