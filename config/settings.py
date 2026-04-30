@@ -146,7 +146,7 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 CORS_ALLOWED_ORIGINS = env.list(
     "CORS_ALLOWED_ORIGINS",
-    default=["https://playto-pay-frontend-sage.vercel.app/", "https://playto-pay-frontend-sage.vercel.app/"],
+    default=["https://playto-pay-frontend-sage.vercel.app", "https://playto-pay-frontend-sage.vercel.app"],
 )
 CORS_ALLOW_HEADERS = list(default_headers) + [
     "idempotency-key",
